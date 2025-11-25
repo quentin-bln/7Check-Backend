@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\API\v1;
+namespace App\Http\Controllers\v1;
 
-use App\Http\Requests\StoreAgencyRequest;
-use App\Http\Requests\UpdateAgencyRequest;
-use App\Models\Agency;
+use App\Http\Requests\StoreDriverRequest;
+use App\Http\Requests\UpdateDriverRequest;
+use App\Models\Driver;
 
-class AgencyController extends Controller
+class DriverController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +27,7 @@ class AgencyController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreAgencyRequest $request)
+    public function store(StoreDriverRequest $request)
     {
         //
     }
@@ -35,7 +35,7 @@ class AgencyController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Agency $agency)
+    public function show(Driver $driver)
     {
         //
     }
@@ -43,7 +43,7 @@ class AgencyController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Agency $agency)
+    public function edit(Driver $driver)
     {
         //
     }
@@ -51,7 +51,7 @@ class AgencyController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateAgencyRequest $request, Agency $agency)
+    public function update(UpdateDriverRequest $request, Driver $driver)
     {
         //
     }
@@ -59,7 +59,7 @@ class AgencyController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Agency $agency)
+    public function destroy(Driver $driver)
     {
         //
     }

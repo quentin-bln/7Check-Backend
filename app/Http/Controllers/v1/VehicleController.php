@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\API\v1;
+namespace App\Http\Controllers\v1;
 
-use App\Http\Requests\StoreControlRequest;
-use App\Http\Requests\UpdateControlRequest;
-use App\Models\Control;
+use App\Http\Requests\StoreVehicleRequest;
+use App\Http\Requests\UpdateVehicleRequest;
+use App\Models\Vehicle;
 
-class ControlController extends Controller
+class VehicleController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +27,7 @@ class ControlController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreControlRequest $request)
+    public function store(StoreVehicleRequest $request)
     {
         //
     }
@@ -35,7 +35,7 @@ class ControlController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Control $control)
+    public function show(Vehicle $vehicle)
     {
         //
     }
@@ -43,7 +43,7 @@ class ControlController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Control $control)
+    public function edit(Vehicle $vehicle)
     {
         //
     }
@@ -51,7 +51,7 @@ class ControlController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateControlRequest $request, Control $control)
+    public function update(UpdateVehicleRequest $request, Vehicle $vehicle)
     {
         //
     }
@@ -59,7 +59,7 @@ class ControlController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Control $control)
+    public function destroy(Vehicle $vehicle)
     {
         //
     }

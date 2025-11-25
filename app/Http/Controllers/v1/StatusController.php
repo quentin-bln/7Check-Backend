@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\API\v1;
+namespace App\Http\Controllers\v1;
 
-use App\Http\Requests\StorePartRequest;
-use App\Http\Requests\UpdatePartRequest;
-use App\Models\Part;
+use App\Http\Requests\StoreStatusRequest;
+use App\Http\Requests\UpdateStatusRequest;
+use App\Models\Status;
 
-class PartController extends Controller
+class StatusController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +27,7 @@ class PartController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StorePartRequest $request)
+    public function store(StoreStatusRequest $request)
     {
         //
     }
@@ -35,7 +35,7 @@ class PartController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Part $part)
+    public function show(Status $status)
     {
         //
     }
@@ -43,7 +43,7 @@ class PartController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Part $part)
+    public function edit(Status $status)
     {
         //
     }
@@ -51,7 +51,7 @@ class PartController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdatePartRequest $request, Part $part)
+    public function update(UpdateStatusRequest $request, Status $status)
     {
         //
     }
@@ -59,7 +59,7 @@ class PartController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Part $part)
+    public function destroy(Status $status)
     {
         //
     }
