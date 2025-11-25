@@ -1,6 +1,6 @@
 # Introduction
 
-
+API documentation for applications 7Activity (desktop) and 7Check (mobile)
 
 <aside>
     <strong>Base URL</strong>: <code>http://sp1-api:8000</code>
