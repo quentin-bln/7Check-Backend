@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreHabilitationRequest;
-use App\Http\Requests\UpdateHabilitationRequest;
-use App\Models\Habilitation;
+use App\Http\Requests\StoreVehicleRequest;
+use App\Http\Requests\UpdateVehicleRequest;
+use App\Models\Vehicle;
 
-class HabilitationController extends Controller
+class VehicleController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +27,7 @@ class HabilitationController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreHabilitationRequest $request)
+    public function store(StoreVehicleRequest $request)
     {
         //
     }
@@ -35,7 +35,7 @@ class HabilitationController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Habilitation $habilitation)
+    public function show(Vehicle $vehicle)
     {
         //
     }
@@ -43,7 +43,7 @@ class HabilitationController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Habilitation $habilitation)
+    public function edit(Vehicle $vehicle)
     {
         //
     }
@@ -51,7 +51,7 @@ class HabilitationController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateHabilitationRequest $request, Habilitation $habilitation)
+    public function update(UpdateVehicleRequest $request, Vehicle $vehicle)
     {
         //
     }
@@ -59,7 +59,7 @@ class HabilitationController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Habilitation $habilitation)
+    public function destroy(Vehicle $vehicle)
     {
         //
     }

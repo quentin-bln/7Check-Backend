@@ -5,9 +5,9 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Habilitation>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Damage>
  */
-class HabilitationFactory extends Factory
+class DamageFactory extends Factory
 {
     /**
      * Define the model's default state.

@@ -5,8 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Habilitation extends Model
+class Status extends Model
 {
-    /** @use HasFactory<\Database\Factories\HabilitationFactory> */
+    /** @use HasFactory<\Database\Factories\StatusFactory> */
     use HasFactory;
 }
