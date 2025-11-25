@@ -16,7 +16,6 @@ class Agency extends Model
         'address',
         'city',
         'postalCode',
-        'agency_id',
     ];
 
     protected $hidden = [
