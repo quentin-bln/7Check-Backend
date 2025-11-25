@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API\v1;
 
-use App\Http\Requests\StoreControlRequest;
-use App\Http\Requests\UpdateControlRequest;
-use App\Models\Control;
+use App\Http\Requests\StoreVariantRequest;
+use App\Http\Requests\UpdateVariantRequest;
+use App\Models\Variant;
 
-class ControlController extends Controller
+class VariantController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +27,7 @@ class ControlController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreControlRequest $request)
+    public function store(StoreVariantRequest $request)
     {
         //
     }
@@ -35,7 +35,7 @@ class ControlController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Control $control)
+    public function show(Variant $variant)
     {
         //
     }
@@ -43,7 +43,7 @@ class ControlController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Control $control)
+    public function edit(Variant $variant)
     {
         //
     }
@@ -51,7 +51,7 @@ class ControlController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateControlRequest $request, Control $control)
+    public function update(UpdateVariantRequest $request, Variant $variant)
     {
         //
     }
@@ -59,7 +59,7 @@ class ControlController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Control $control)
+    public function destroy(Variant $variant)
     {
         //
     }

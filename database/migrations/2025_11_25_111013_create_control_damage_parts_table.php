@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('control_damage_part', function (Blueprint $table) {
+        Schema::create('control_damage_parts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('control_id')->constrained('controls');
             $table->foreignId('damage_id')->constrained('damages');

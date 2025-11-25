@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API\v1;
 
-use App\Http\Requests\StoreDamageRequest;
-use App\Http\Requests\UpdateDamageRequest;
-use App\Models\Damage;
+use App\Http\Requests\StoreControlRequest;
+use App\Http\Requests\UpdateControlRequest;
+use App\Models\Control;
 
-class DamageController extends Controller
+class ControlController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +27,7 @@ class DamageController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreDamageRequest $request)
+    public function store(StoreControlRequest $request)
     {
         //
     }
@@ -35,7 +35,7 @@ class DamageController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Damage $damage)
+    public function show(Control $control)
     {
         //
     }
@@ -43,7 +43,7 @@ class DamageController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Damage $damage)
+    public function edit(Control $control)
     {
         //
     }
@@ -51,7 +51,7 @@ class DamageController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateDamageRequest $request, Damage $damage)
+    public function update(UpdateControlRequest $request, Control $control)
     {
         //
     }
@@ -59,7 +59,7 @@ class DamageController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Damage $damage)
+    public function destroy(Control $control)
     {
         //
     }

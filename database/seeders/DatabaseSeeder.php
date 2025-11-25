@@ -29,7 +29,8 @@ class DatabaseSeeder extends Seeder
             ReservationSeeder::class,
             ControlSeeder::class,
 
-            // TODO tables pivots
+            DriverReservationVehicleSeeder::class,
+            ControlDamagePartSeeder::class,
         ]);
     }
 }

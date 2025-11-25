@@ -4,9 +4,35 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Control extends Model
 {
     /** @use HasFactory<\Database\Factories\ControlFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'dateTime',
+        'kilometer',
+        'observation',
+        'sign_user',
+        'sign_driver',
+        'reservation_id',
+    ];
+
+    protected $hidden = [
+        //
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public function control_damage_parts(): HasMany
+    {
+        return $this->hasMany(ControlDamagePart::class);
+    }
 }

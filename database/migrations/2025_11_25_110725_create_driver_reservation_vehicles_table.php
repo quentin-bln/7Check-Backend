@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('driver_reservation_vehicle', function (Blueprint $table) {
+        Schema::create('driver_reservation_vehicles', function (Blueprint $table) {
             $table->id();
             $table->foreignId('driver_id')->constrained('drivers');
             $table->foreignId('reservation_id')->constrained('reservations');

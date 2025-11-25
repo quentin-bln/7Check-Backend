@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API\v1;
 
-use App\Http\Requests\StoreAgencyRequest;
-use App\Http\Requests\UpdateAgencyRequest;
-use App\Models\Agency;
+use App\Http\Requests\StoreReservationRequest;
+use App\Http\Requests\UpdateReservationRequest;
+use App\Models\Reservation;
 
-class AgencyController extends Controller
+class ReservationController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +27,7 @@ class AgencyController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreAgencyRequest $request)
+    public function store(StoreReservationRequest $request)
     {
         //
     }
@@ -35,7 +35,7 @@ class AgencyController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Agency $agency)
+    public function show(Reservation $reservation)
     {
         //
     }
@@ -43,7 +43,7 @@ class AgencyController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Agency $agency)
+    public function edit(Reservation $reservation)
     {
         //
     }
@@ -51,7 +51,7 @@ class AgencyController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateAgencyRequest $request, Agency $agency)
+    public function update(UpdateReservationRequest $request, Reservation $reservation)
     {
         //
     }
@@ -59,7 +59,7 @@ class AgencyController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Agency $agency)
+    public function destroy(Reservation $reservation)
     {
         //
     }
