@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('lastname');
             $table->string('firstname');
-            $table->string('license_number');
+            $table->string('license_number')->unique();
             $table->string('company')->nullable();
             $table->timestamps();
         });

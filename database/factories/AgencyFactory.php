@@ -17,7 +17,10 @@ class AgencyFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->name(),
+            'address' => fake()->address(),
+            'city' => fake()->city(),
+            'postalCode' => fake()->postCode(),
         ];
     }
 }

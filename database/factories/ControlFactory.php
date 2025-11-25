@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Reservation;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,12 @@ class ControlFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'dateTime' => fake()->dateTime(),
+            'kilometer' => fake()->randomFloat(0, 10, 5000),
+            'observation' => fake()->text(),
+            'sign_user' => fake()->name(),
+            'sign_driver' => fake()->name(),
+            'reservation_id' => Reservation::query()->inRandomOrder()->first()->id,
         ];
     }
 }

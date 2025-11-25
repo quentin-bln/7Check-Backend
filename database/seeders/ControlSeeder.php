@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Control;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,6 +13,6 @@ class ControlSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Control::factory(10)->create();
     }
 }

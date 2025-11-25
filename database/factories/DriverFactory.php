@@ -17,7 +17,10 @@ class DriverFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'lastname' => fake()->lastName(),
+            'firstname' => fake()->firstName(),
+            'license_number' => fake()->unique()->uuid(),
+            'company' => fake()->company(),
         ];
     }
 }

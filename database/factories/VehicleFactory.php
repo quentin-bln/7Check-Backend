@@ -2,6 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Agency;
+use App\Models\Status;
+use App\Models\Variant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +20,14 @@ class VehicleFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'brand' => fake()->word(),
+            'variant_id' => Variant::query()->inRandomOrder()->first()->id,
+            'license_plate' => fake()->word(),
+            'kilometer' => fake()->numberBetween(1, 1000),
+            'passenger_seat' => fake()->numberBetween(1, 5),
+            'saleDate' => fake()->date(),
+            'agency_id' => Agency::query()->inRandomOrder()->first()->id,
+            'status_id' => Status::query()->inRandomOrder()->first()->id,
         ];
     }
 }

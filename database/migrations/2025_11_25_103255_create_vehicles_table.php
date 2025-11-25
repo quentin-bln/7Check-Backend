@@ -17,10 +17,10 @@ return new class extends Migration
             $table->foreignId('variant_id')->constrained('variants');
             $table->string('license_plate');
             $table->string('kilometer');
-            $table->integer('passenger_seat');
+            $table->integer('passenger_seat')->default(0);
             $table->string('saleDate')->nullable();
             $table->foreignId('agency_id')->constrained('agencies');
-            $table->foreignId('status_id')->constrained('status');
+            $table->foreignId('status_id')->constrained('statuses');
             $table->timestamps();
         });
     }
