@@ -19,8 +19,8 @@ return new class extends Migration
             $table->foreignId('beginAgency_id')->constrained('agencies');
             $table->foreignId('endingAgency_id')->constrained('agencies');
             $table->integer('passenger_count')->default(0);
+            $table->boolean('isDone')->default(false);
             $table->foreignId('user_id')->constrained('users');
-            // TODO status ?
             $table->timestamps();
         });
     }
