@@ -13,6 +13,12 @@ class DamageSeeder extends Seeder
      */
     public function run(): void
     {
-        Damage::factory(10)->create();
+        $damages = ['Rayure superficielle','Rayure profonde','Enfoncement/Choc'];
+
+        foreach ($damages as $damage) {
+            Damage::create([
+                'type' => $damage,
+            ]);
+        }
     }
 }
