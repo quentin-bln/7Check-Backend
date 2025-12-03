@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->date('dateTime');
             $table->string('kilometer');
-            $table->string('observation')->nullable();
+            $table->string('observation');
             $table->string('sign_user');
             $table->string('sign_driver');
             $table->foreignId('reservation_id')->constrained('reservations');
