@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('driver_reservation_vehicles', function (Blueprint $table) {
             $table->id();
             $table->foreignId('driver_id')->constrained('drivers');
-            $table->foreignId('reservation_id')->constrained('reservations');
+            $table->foreignId('reservation_id')->unique()->constrained('reservations');
             $table->foreignId('vehicle_id')->constrained('vehicles');
             $table->timestamps();
         });

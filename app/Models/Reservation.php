@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Reservation extends Model
 {
@@ -48,8 +48,8 @@ class Reservation extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function driver_reservation_vehicles(): HasMany
+    public function driver_reservation_vehicles(): HasOne
     {
-        return $this->hasMany(DriverReservationVehicle::class);
+        return $this->hasOne(DriverReservationVehicle::class);
     }
 }
