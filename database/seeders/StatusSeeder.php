@@ -13,6 +13,12 @@ class StatusSeeder extends Seeder
      */
     public function run(): void
     {
-        Status::factory(10)->create();
+        $types = ['à préparer', 'prêt à partir', 'contrôlé au retrait', 'contrôlé à la restitution'];
+
+        foreach ($types as $type) {
+            Status::create([
+                'type' => $type,
+            ]);
+        }
     }
 }

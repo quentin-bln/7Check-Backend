@@ -19,6 +19,7 @@ class LogCatching
         Log::debug('message : ', [
             'url' => $request->fullUrl(),
             'ip' => $request->ip(),
+            'test' => $request->getClientIp(),
             'method' => $request->method(),
             'token' => $request->bearerToken(),
         ]);
