@@ -13,7 +13,8 @@ class ControlController extends Controller
      */
     public function index()
     {
-        //
+        $controls = Control::all();
+        return response()->json($controls);
     }
 
     /**
