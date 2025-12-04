@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             ReservationSeeder::class,
             ControlSeeder::class,
 
-            DriverReservationVehicleSeeder::class,
+            DriverReservationVehiclesSeeder::class,
             ControlDamagePartSeeder::class,
         ]);
     }

@@ -51,6 +51,6 @@ class Vehicle extends Model
 
     public function driver_reservation_vehicles(): HasMany
     {
-        return $this->hasMany(DriverReservationVehicle::class);
+        return $this->hasMany(DriverReservationVehicles::class);
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class DriverReservationVehicle extends Model
+class DriverReservationVehicles extends Model
 {
     /** @use HasFactory<\Database\Factories\AgencyFactory> */
     use HasFactory;
@@ -18,7 +18,9 @@ class DriverReservationVehicle extends Model
     ];
 
     protected $hidden = [
-        //
+        'driver_id',
+        'reservation_id',
+        'vehicle_id',
     ];
 
     protected function casts(): array
@@ -28,17 +30,17 @@ class DriverReservationVehicle extends Model
         ];
     }
 
-    public function drivers(): BelongsTo
+    public function driver(): BelongsTo
     {
         return $this->belongsTo(Driver::class);
     }
 
-    public function reservations(): BelongsTo
+    public function reservation(): BelongsTo
     {
         return $this->belongsTo(Reservation::class);
     }
 
-    public function vehicles(): BelongsTo
+    public function vehicle(): BelongsTo
     {
         return $this->belongsTo(Vehicle::class);
     }

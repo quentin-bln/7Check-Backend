@@ -13,8 +13,8 @@ class UserController extends Controller
      */
     public function index()
     {
-        $customers = User::all();
-        return response()->json($customers);
+        $users = User::all();
+        return response()->json($users);
     }
 
     /**

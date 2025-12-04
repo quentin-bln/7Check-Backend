@@ -12,7 +12,7 @@ use function Psy\debug;
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Model>
  */
-class DriverReservationVehicleFactory extends Factory
+class DriverReservationVehiclesFactory extends Factory
 {
     /**
      * Define the model's default state.

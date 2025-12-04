@@ -50,6 +50,6 @@ class Reservation extends Model
 
     public function driver_reservation_vehicles(): HasOne
     {
-        return $this->hasOne(DriverReservationVehicle::class);
+        return $this->hasOne(DriverReservationVehicles::class);
     }
 }

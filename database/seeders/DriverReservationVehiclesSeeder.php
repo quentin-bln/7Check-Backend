@@ -3,12 +3,12 @@
 namespace Database\Seeders;
 
 use App\Models\Driver;
-use App\Models\DriverReservationVehicle;
+use App\Models\DriverReservationVehicles;
 use App\Models\Vehicle;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class DriverReservationVehicleSeeder extends Seeder
+class DriverReservationVehiclesSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -16,7 +16,7 @@ class DriverReservationVehicleSeeder extends Seeder
     public function run(): void
     {
         for ($i = 1; $i <= 10; $i++) {
-            DriverReservationVehicle::create([
+            DriverReservationVehicles::create([
                 'driver_id' => Driver::query()->inRandomOrder()->first()->id,
                 'reservation_id' => $i,
                 'vehicle_id' => Vehicle::query()->inRandomOrder()->first()->id,
