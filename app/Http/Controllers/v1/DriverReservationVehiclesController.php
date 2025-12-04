@@ -16,4 +16,6 @@ class DriverReservationVehiclesController extends Controller
 
         return response()->json($driverReservationVehicles);
     }
+
+
 }
