@@ -26,7 +26,8 @@ class DriverReservationVehicles extends Model
     protected function casts(): array
     {
         return [
-            //
+            'updated_at',
+            'created_at',
         ];
     }
 

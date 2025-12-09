@@ -10,7 +10,7 @@ class DriverReservationVehiclesController extends Controller
 {
     public function driverReservationVehiclesWithReservationVehicle($ReservationIsDone)
     {
-        $driverReservationVehicles = DriverReservationVehicles::with('driver', 'reservation', 'vehicle')
+        $driverReservationVehicles = DriverReservationVehicles::with('driver', 'reservation.beginAgency', 'reservation.endingAgency', 'vehicle.status')
             ->whereHas('reservation', function ($query) use ($ReservationIsDone) {
                 $query->where('isDone', $ReservationIsDone);
             })

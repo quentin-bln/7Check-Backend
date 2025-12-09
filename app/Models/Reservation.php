@@ -24,7 +24,8 @@ class Reservation extends Model
     ];
 
     protected $hidden = [
-        //
+        'updated_at',
+        'created_at',
     ];
 
     protected function casts(): array
@@ -39,9 +40,14 @@ class Reservation extends Model
         return $this->belongsTo(Variant::class);
     }
 
-    public function agency(): BelongsTo
+    public function beginAgency(): BelongsTo
     {
-        return $this->belongsTo(Agency::class);
+        return $this->belongsTo(Agency::class, 'beginAgency_id');
+    }
+
+    public function endingAgency(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class, 'endingAgency_id');
     }
 
 

@@ -20,11 +20,12 @@ class Vehicle extends Model
         'saleDate',
         'passenger_seat',
         'agency_id',
-        'status_id',
     ];
 
     protected $hidden = [
-        //
+        'status_id',
+        'updated_at',
+        'created_at',
     ];
 
     protected function casts(): array

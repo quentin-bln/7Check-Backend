@@ -18,6 +18,7 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::resource('user', UserController::class);
         Route::resource('control', \App\Http\Controllers\v1\ControlController::class);
+        Route::resource('vehicle', VehicleController::class);
         Route::resource('driverReservationVehicles', DriverReservationVehiclesController::class)->except(['show']);
         Route::get('driverReservationVehicles/ReservationIsDone/{ReservationIsDone}', [DriverReservationVehiclesController::class, 'driverReservationVehiclesWithReservationVehicle']);
         Route::get('driverReservationVehicles/countDailyReservation', [DriverReservationVehiclesController::class, 'countDailyReservation']);

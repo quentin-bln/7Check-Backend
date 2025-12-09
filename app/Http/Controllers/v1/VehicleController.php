@@ -13,7 +13,8 @@ class VehicleController extends Controller
      */
     public function index()
     {
-        //
+        $vehicles = Vehicle::all();
+        return response()->json($vehicles);
     }
 
     /**
