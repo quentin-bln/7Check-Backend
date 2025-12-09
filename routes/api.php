@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\v1\DriverReservationVehiclesController;
+use App\Http\Controllers\v1\VehicleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use \App\Http\Controllers\v1\UserController;
@@ -17,6 +18,7 @@ Route::prefix('v1')->group(function () {
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::resource('user', UserController::class);
+        Route::resource('vehicle', VehicleController::class);
         Route::resource('driverReservationVehicles', DriverReservationVehiclesController::class)->except(['show']);
         Route::get('driverReservationVehicles/ReservationIsDone/{ReservationIsDone}', [DriverReservationVehiclesController::class, 'driverReservationVehiclesWithReservationVehicle']);
     });

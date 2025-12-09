@@ -18,7 +18,8 @@ class ControlDamagePart extends Model
     ];
 
     protected $hidden = [
-        //
+        'updated_at',
+        'created_at',
     ];
 
     protected function casts(): array
