@@ -20,7 +20,6 @@ class Reservation extends Model
         'beginAgency_id',
         'endingAgency_id',
         'passenger_count',
-        'user_id',
         'isDone',
     ];
 
@@ -45,10 +44,6 @@ class Reservation extends Model
         return $this->belongsTo(Agency::class);
     }
 
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
 
     public function driver_reservation_vehicles(): HasOne
     {

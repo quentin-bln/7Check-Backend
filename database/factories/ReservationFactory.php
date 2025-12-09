@@ -30,7 +30,6 @@ class ReservationFactory extends Factory
             'endingAgency_id' => Agency::query()->inRandomOrder()->first()->id,
             'passenger_count' => rand(1, 5),
             'isDone' => fake()->boolean(),
-            'user_id' => User::query()->inRandomOrder()->first()->id,
         ];
     }
 }

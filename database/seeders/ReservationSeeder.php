@@ -19,27 +19,5 @@ class ReservationSeeder extends Seeder
         Reservation::factory()->count(500)->create([
             'endingDate' => now(),
         ]);
-
-//        Reservation::factory()->create([
-//            'beginDate' => now(),
-//            'endingDate' => fake()->date('Y-m-d'),
-//            'variant_id' => 1,
-//            'beginAgency_id' => 10,
-//            'endingAgency_id' => 9,
-//            'passenger_count' => 5,
-//            'isDone' => 1,
-//            'user_id' => 11,
-//        ]);
-//
-//        Reservation::factory()->create([
-//            'beginDate' => fake()->date('Y-m-d'),
-//            'endingDate' => now(),
-//            'variant_id' => 1,
-//            'beginAgency_id' => 9,
-//            'endingAgency_id' => 10,
-//            'passenger_count' => 5,
-//            'isDone' => 0,
-//            'user_id' => 11,
-//        ]);
     }
 }

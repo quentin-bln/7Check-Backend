@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('sign_user');
             $table->string('sign_driver');
             $table->foreignId('reservation_id')->constrained('reservations');
+            $table->foreignId('user_id')->constrained('users');
             $table->timestamps();
         });
     }

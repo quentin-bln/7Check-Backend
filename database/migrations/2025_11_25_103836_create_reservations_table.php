@@ -20,7 +20,6 @@ return new class extends Migration
             $table->foreignId('endingAgency_id')->constrained('agencies');
             $table->integer('passenger_count')->default(0);
             $table->boolean('isDone')->default(false);
-            $table->foreignId('user_id')->constrained('users');
             $table->timestamps();
         });
     }

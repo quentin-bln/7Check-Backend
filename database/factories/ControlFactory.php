@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Reservation;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -24,6 +25,7 @@ class ControlFactory extends Factory
             'sign_user' => fake()->name(),
             'sign_driver' => fake()->name(),
             'reservation_id' => Reservation::query()->inRandomOrder()->first()->id,
+            'user_id' => User::query()->inRandomOrder()->first()->id,
         ];
     }
 }

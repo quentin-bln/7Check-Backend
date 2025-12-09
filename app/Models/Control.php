@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Control extends Model
@@ -18,6 +19,7 @@ class Control extends Model
         'sign_user',
         'sign_driver',
         'reservation_id',
+        'user_id',
     ];
 
     protected $hidden = [
@@ -34,5 +36,10 @@ class Control extends Model
     public function control_damage_parts(): HasMany
     {
         return $this->hasMany(ControlDamagePart::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

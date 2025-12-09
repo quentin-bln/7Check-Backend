@@ -58,8 +58,8 @@ class User extends Authenticatable
         return $this->belongsTo(Agency::class);
     }
 
-    public function reservations(): HasMany
+    public function controls(): HasMany
     {
-        return $this->hasMany(Reservation::class);
+        return $this->hasMany(Control::class);
     }
 }
