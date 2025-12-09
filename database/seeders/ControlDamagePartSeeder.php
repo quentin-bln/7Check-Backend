@@ -13,6 +13,6 @@ class ControlDamagePartSeeder extends Seeder
      */
     public function run(): void
     {
-        ControlDamagePart::factory(10)->create();
+        ControlDamagePart::factory(500)->create();
     }
 }

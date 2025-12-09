@@ -20,5 +20,6 @@ Route::prefix('v1')->group(function () {
         Route::resource('control', \App\Http\Controllers\v1\ControlController::class);
         Route::resource('driverReservationVehicles', DriverReservationVehiclesController::class)->except(['show']);
         Route::get('driverReservationVehicles/ReservationIsDone/{ReservationIsDone}', [DriverReservationVehiclesController::class, 'driverReservationVehiclesWithReservationVehicle']);
+        Route::get('driverReservationVehicles/countDailyReservation', [DriverReservationVehiclesController::class, 'countDailyReservation']);
     });
 });

@@ -13,6 +13,6 @@ class VariantSeeder extends Seeder
      */
     public function run(): void
     {
-        Variant::factory(10)->create();
+        Variant::factory(100)->create();
     }
 }
