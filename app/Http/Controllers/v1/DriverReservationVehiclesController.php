@@ -8,11 +8,11 @@ use Illuminate\Http\Request;
 
 class DriverReservationVehiclesController extends Controller
 {
-    public function driverReservationVehiclesWithReservationVehicle($ReservationIsDone)
+    public function driverReservationVehiclesWithReservationVehicle($reservationIsDone)
     {
         $driverReservationVehicles = DriverReservationVehicles::with('driver', 'reservation.beginAgency', 'reservation.endingAgency', 'vehicle.status')
-            ->whereHas('reservation', function ($query) use ($ReservationIsDone) {
-                $query->where('isDone', $ReservationIsDone);
+            ->whereHas('reservation', function ($query) use ($reservationIsDone) {
+                $query->where('isDone', $reservationIsDone);
             })
             ->get();
 

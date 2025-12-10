@@ -21,6 +21,8 @@ class DriverReservationVehicles extends Model
         'driver_id',
         'reservation_id',
         'vehicle_id',
+        'updated_at',
+        'created_at',
     ];
 
     protected function casts(): array
