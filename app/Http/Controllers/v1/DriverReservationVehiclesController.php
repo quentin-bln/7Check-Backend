@@ -4,6 +4,7 @@ namespace App\Http\Controllers\v1;
 
 use App\Models\DriverReservationVehicles;
 use App\Models\Reservation;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class DriverReservationVehiclesController extends Controller
@@ -19,40 +20,67 @@ class DriverReservationVehiclesController extends Controller
         return response()->json($driverReservationVehicles);
     }
 
+
     public function countDailyReservation(Request $request)
     {
-        $agencyId = $request->user()->agency_id;
+        $user = $request->user();
+        if (!$user || !$user->agency_id) {
+            return response()->json(['error' => 'User is not linked to an agency.'], 403);
+        }
+
+        $agencyId = $user->agency_id;
         $today = now()->toDateString();
+
+        $noon = $today . ' 12:00:00';
 
         $statusIdToPrepare = 1;
         $statusIdToWithdraw = 3;
 
-        if (!$agencyId) {
-            return response()->json(['error' => 'User is not linked to an agency.'], 403);
-        }
+        $vehicleStatusQueryToPrepare = function ($query) use ($statusIdToPrepare) {
+            $query->where('status_id', $statusIdToPrepare);
+        };
+        $vehicleStatusQueryToWithdraw = function ($query) use ($statusIdToWithdraw) {
+            $query->where('status_id', $statusIdToWithdraw);
+        };
 
-        $ToPrepare = Reservation::where('beginAgency_id', $agencyId)
+
+        // Vehicles to prepare morning and afternoon
+        $ToPrepareAM = Reservation::where('beginAgency_id', $agencyId)
             ->whereDate('beginDate', $today)
-            ->whereHas('driver_reservation_vehicles.vehicle', function ($query) use ($statusIdToPrepare) {
-                $query->where('status_id', $statusIdToPrepare);
-            })
+            ->where('beginDate', '<', $noon) // Morning : Time before noon
+            ->whereHas('driver_reservation_vehicles.vehicle', $vehicleStatusQueryToPrepare)
             ->count();
 
-        $ToWithdraw = Reservation::where('endingAgency_id', $agencyId)
-            ->whereDate('endingDate', $today)
-            ->whereHas('driver_reservation_vehicles.vehicle', function ($query) use ($statusIdToWithdraw) {
-                $query->where('status_id', $statusIdToWithdraw);
-            })
+        $ToPreparePM = Reservation::where('beginAgency_id', $agencyId)
+            ->whereDate('beginDate', $today)
+            ->where('beginDate', '>=', $noon) // After-noon : Time starting from noon
+            ->whereHas('driver_reservation_vehicles.vehicle', $vehicleStatusQueryToPrepare)
             ->count();
+
+
+        // Vehicles to withdraw morning and afternoon
+        $ToWithdrawAM = Reservation::where('endingAgency_id', $agencyId)
+            ->whereDate('endingDate', $today)
+            ->where('endingDate', '<', $noon) // Morning : Time before noon
+            ->whereHas('driver_reservation_vehicles.vehicle', $vehicleStatusQueryToWithdraw)
+            ->count();
+
+        $ToWithdrawPM = Reservation::where('endingAgency_id', $agencyId)
+            ->whereDate('endingDate', $today)
+            ->where('endingDate', '>=', $noon) // After-noon : Time starting from noon
+            ->whereHas('driver_reservation_vehicles.vehicle', $vehicleStatusQueryToWithdraw)
+            ->count();
+
 
         return response()->json([
-            'vehicle_to_prepare' => $ToPrepare,
-            'vehicle_to_withdraw' => $ToWithdraw,
-            ]);
-
-
-
+            'to_prepare_am' => $ToPrepareAM,
+            'to_prepare_pm' => $ToPreparePM,
+            'to_withdraw_am' => $ToWithdrawAM,
+            'to_withdraw_pm' => $ToWithdrawPM,
+        ]);
     }
+
+
 
 
 }

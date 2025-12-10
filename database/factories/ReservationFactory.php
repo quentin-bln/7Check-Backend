@@ -20,7 +20,7 @@ class ReservationFactory extends Factory
     public function definition(): array
     {
         $beginDate = fake()->dateTime();
-        $endingDate = fake()->dateTimeBetween($beginDate, $beginDate->format('Y-m-d').' +30 days');
+        $endingDate = fake()->dateTimeBetween($beginDate, $beginDate->format('Y-m-d H:i:s').' +30 days');
 
         return [
             'beginDate' => $beginDate,
