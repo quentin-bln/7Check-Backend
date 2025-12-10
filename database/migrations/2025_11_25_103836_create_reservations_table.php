@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
-            $table->date('beginDate');
-            $table->date('endingDate');
+            $table->dateTime('beginDate');
+            $table->dateTime('endingDate');
             $table->foreignId('variant_id')->constrained('variants');
             $table->foreignId('beginAgency_id')->constrained('agencies');
             $table->foreignId('endingAgency_id')->constrained('agencies');
