@@ -5,14 +5,26 @@ namespace App\Http\Controllers\v1;
 use App\Models\DriverReservationVehicles;
 use App\Models\Reservation;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class DriverReservationVehiclesController extends Controller
 {
-    public function driverReservationVehiclesWithReservationVehicle($reservationIsDone)
+    public function getByWeek_isDone(Request $request)
     {
+        // Filter
+        $isDone = $request->input('isDone');
+        $year = $request->input('year');
+        $week = $request->input('week');
+        $moment = $request->input('moment');
+
+        $startDateWeek = Carbon::now()->setISODate($year, $week)->startOfWeek();
+        $endDateWeek = Carbon::now()->setISODate($year, $week)->endOfWeek();
+
         $driverReservationVehicles = DriverReservationVehicles::with('driver', 'reservation.beginAgency', 'reservation.endingAgency', 'vehicle.status')
-            ->whereHas('reservation', function ($query) use ($reservationIsDone) {
-                $query->where('isDone', $reservationIsDone);
+            ->whereHas('reservation', function ($query) use ($isDone, $startDateWeek, $endDateWeek, $moment) {
+                $query->where('isDone', $isDone);
+
+                $query->whereBetween('', [$startDateWeek, $endDateWeek]);
             })
             ->get();
 

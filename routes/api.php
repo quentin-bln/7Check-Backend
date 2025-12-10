@@ -22,7 +22,7 @@ Route::prefix('v1')->group(function () {
         Route::resource('control', ControlController::class);
         Route::resource('vehicle', VehicleController::class);
         Route::resource('driverReservationVehicles', DriverReservationVehiclesController::class)->except(['show']);
-        Route::get('driverReservationVehicles/reservationIsDone/{reservationIsDone}', [DriverReservationVehiclesController::class, 'driverReservationVehiclesWithReservationVehicle']);
+        Route::get('driverReservationVehicles/filter', [DriverReservationVehiclesController::class, 'getByWeek_isDone']);
         Route::get('driverReservationVehicles/countDailyReservation', [DriverReservationVehiclesController::class, 'countDailyReservation']);
     });
 });
