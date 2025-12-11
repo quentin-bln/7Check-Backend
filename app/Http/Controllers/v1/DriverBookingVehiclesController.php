@@ -9,15 +9,40 @@ use Illuminate\Http\Request;
 
 class DriverBookingVehiclesController extends Controller
 {
-    public function driverBookingVehiclesWithBookingVehicle($bookingIsDone)
+    public function getByWeek_isDone(Request $request)
     {
-        $driverBookingVehicles = DriverBookingVehicles::with('driver', 'booking.beginAgency', 'booking.endingAgency', 'vehicle.status')
-            ->whereHas('booking', function ($query) use ($bookingIsDone) {
-                $query->where('isDone', $bookingIsDone);
+        // Filter
+        $isDone = $request->input('isDone') ?? 0;
+        $year = $request->input('year') ?? Carbon::now()->year;
+        $week = $request->input('week') ?? Carbon::now()->week;
+        $moment = $request->input('moment') ?? 'All day';
+
+        $startDateWeek = Carbon::now()->setISODate($year, $week)->startOfWeek();
+        $endDateWeek = Carbon::now()->setISODate($year, $week)->endOfWeek();
+
+        $dateColumn = ($isDone == 1) ? 'endingDate' : 'beginDate';
+
+        $driverReservationVehicles = DriverBookingVehicles::with([
+            'driver',
+            'reservation.beginAgency',
+            'reservation.endingAgency',
+            'vehicle.status'
+        ])
+            ->whereHas('reservation', function ($query) use ($isDone, $startDateWeek, $endDateWeek, $moment, $dateColumn) {
+
+                $query->where('isDone', $isDone);
+
+                $query->whereBetween($dateColumn, [$startDateWeek, $endDateWeek]);
+
+                if ($moment === 'Morning') {
+                    $query->whereTime($dateColumn, '<', '12:00:00');
+                } elseif ($moment === 'Afternoon') {
+                    $query->whereTime($dateColumn, '>=', '12:00:00');
+                }
             })
             ->get();
 
-        return response()->json($driverBookingVehicles);
+        return response()->json($driverReservationVehicles);
     }
 
 
