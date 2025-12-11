@@ -18,7 +18,7 @@ class Control extends Model
         'observation',
         'sign_user',
         'sign_driver',
-        'reservation_id',
+        'booking_id',
         'user_id',
     ];
 

@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\v1\ControlController;
-use App\Http\Controllers\v1\DriverReservationVehiclesController;
+use App\Http\Controllers\v1\DriverBookingVehiclesController;
 use App\Http\Controllers\v1\VehicleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -21,9 +21,9 @@ Route::prefix('v1')->group(function () {
         Route::resource('user', UserController::class);
         Route::resource('control', ControlController::class);
         Route::resource('vehicle', VehicleController::class);
-        Route::resource('driverReservationVehicles', DriverReservationVehiclesController::class)->except(['show']);
-        Route::get('driverReservationVehicles/reservationIsDone/{reservationIsDone}', [DriverReservationVehiclesController::class, 'driverReservationVehiclesWithReservationVehicle']);
-        Route::get('driverReservationVehicles/countDailyReservation', [DriverReservationVehiclesController::class, 'countDailyReservation']);
-        Route::get('driverReservationVehicles/listDailyToPrepare', [DriverReservationVehiclesController::class, 'listDailyToPrepare']);
+        Route::resource('driverBookingVehicles', DriverBookingVehiclesController::class)->except(['show']);
+        Route::get('driverBookingVehicles/bookingIsDone/{bookingIsDone}', [DriverBookingVehiclesController::class, 'driverBookingVehiclesWithBookingVehicle']);
+        Route::get('booking/day', [DriverBookingVehiclesController::class, 'countDailyBooking']);
+        Route::get('booking/withdraw', [DriverBookingVehiclesController::class, 'listDailyVehicleToWithdraw']);
     });
 });

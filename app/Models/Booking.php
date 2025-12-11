@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-class Reservation extends Model
+class Booking extends Model
 {
-    /** @use HasFactory<\Database\Factories\ReservationFactory> */
+    /** @use HasFactory<\Database\Factories\BookingFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -51,8 +51,8 @@ class Reservation extends Model
     }
 
 
-    public function driver_reservation_vehicles(): HasOne
+    public function driver_booking_vehicles(): HasOne
     {
-        return $this->hasOne(DriverReservationVehicles::class);
+        return $this->hasOne(DriverBookingVehicles::class);
     }
 }

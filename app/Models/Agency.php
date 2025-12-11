@@ -35,9 +35,9 @@ class Agency extends Model
         return $this->hasMany(User::class);
     }
 
-    public function reservations(): HasMany
+    public function Bookings(): HasMany
     {
-        return $this->hasMany(Reservation::class);
+        return $this->hasMany(Booking::class);
     }
 
     public function vehicles(): HasMany

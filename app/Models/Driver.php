@@ -30,8 +30,8 @@ class Driver extends Model
         ];
     }
 
-    public function driver_reservation_vehicles(): HasMany
+    public function driver_booking_vehicles(): HasMany
     {
-        return $this->hasMany(DriverReservationVehicles::class);
+        return $this->hasMany(DriverBookingVehicles::class);
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Reservation;
+use App\Models\Booking;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -26,10 +26,10 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             DriverSeeder::class,
             VehicleSeeder::class,
-            ReservationSeeder::class,
+            BookingSeeder::class,
             ControlSeeder::class,
 
-            DriverReservationVehiclesSeeder::class,
+            DriverBookingVehiclesSeeder::class,
             ControlDamagePartSeeder::class,
         ]);
     }

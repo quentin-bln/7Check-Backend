@@ -1,0 +1,15 @@
+meta {
+  name: countDailybooking
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}{{version}}/driverbookingVehicles/countDailybooking
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

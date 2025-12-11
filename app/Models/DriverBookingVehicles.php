@@ -6,20 +6,20 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class DriverReservationVehicles extends Model
+class DriverBookingVehicles extends Model
 {
     /** @use HasFactory<\Database\Factories\AgencyFactory> */
     use HasFactory;
 
     protected $fillable = [
         'driver_id',
-        'reservation_id',
+        'booking_id',
         'vehicle_id',
     ];
 
     protected $hidden = [
         'driver_id',
-        'reservation_id',
+        'booking_id',
         'vehicle_id',
         'updated_at',
         'created_at',
@@ -38,9 +38,9 @@ class DriverReservationVehicles extends Model
         return $this->belongsTo(Driver::class);
     }
 
-    public function reservation(): BelongsTo
+    public function booking(): BelongsTo
     {
-        return $this->belongsTo(Reservation::class);
+        return $this->belongsTo(Booking::class);
     }
 
     public function vehicle(): BelongsTo

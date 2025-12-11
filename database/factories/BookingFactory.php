@@ -8,9 +8,9 @@ use App\Models\Variant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Reservation>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Booking>
  */
-class ReservationFactory extends Factory
+class BookingFactory extends Factory
 {
     /**
      * Define the model's default state.
