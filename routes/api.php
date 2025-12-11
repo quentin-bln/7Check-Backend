@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\v1\ControlController;
-use App\Http\Controllers\v1\DriverBookingVehiclesController;
+use App\Http\Controllers\v1\DriverReservationVehiclesController;
 use App\Http\Controllers\v1\VehicleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;

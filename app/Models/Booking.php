@@ -31,7 +31,9 @@ class Booking extends Model
     protected function casts(): array
     {
         return [
-            //
+            'beginDate' => 'datetime:Y-m-d\TH:i:s',
+            'endingDate' => 'datetime:Y-m-d\TH:i:s',
+            'isDone' => 'integer',
         ];
     }
 
