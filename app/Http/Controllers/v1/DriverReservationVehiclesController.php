@@ -6,26 +6,39 @@ use App\Models\DriverReservationVehicles;
 use App\Models\Reservation;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Carbon\Carbon;
 
 class DriverReservationVehiclesController extends Controller
 {
     public function getByWeek_isDone(Request $request)
     {
         // Filter
-        $isDone = $request->input('isDone');
-        $year = $request->input('year');
-        $week = $request->input('week');
-        $moment = $request->input('moment');
+        $isDone = $request->input('isDone') ?? 0;
+        $year = $request->input('year') ?? Carbon::now()->year;
+        $week = $request->input('week') ?? Carbon::now()->week;
+        $moment = $request->input('moment') ?? 'All day';
 
         $startDateWeek = Carbon::now()->setISODate($year, $week)->startOfWeek();
         $endDateWeek = Carbon::now()->setISODate($year, $week)->endOfWeek();
 
-        $driverReservationVehicles = DriverReservationVehicles::with('driver', 'reservation.beginAgency', 'reservation.endingAgency', 'vehicle.status')
-            ->whereHas('reservation', function ($query) use ($isDone, $startDateWeek, $endDateWeek, $moment) {
+        $dateColumn = ($isDone == 1) ? 'endingDate' : 'beginDate';
+
+        $driverReservationVehicles = DriverReservationVehicles::with([
+            'driver',
+            'reservation.beginAgency',
+            'reservation.endingAgency',
+            'vehicle.status'
+        ])
+            ->whereHas('reservation', function ($query) use ($isDone, $startDateWeek, $endDateWeek, $moment, $dateColumn) {
+
                 $query->where('isDone', $isDone);
 
-                $query->whereBetween('', [$startDateWeek, $endDateWeek]);
+                $query->whereBetween($dateColumn, [$startDateWeek, $endDateWeek]);
+
+                if ($moment === 'Morning') {
+                    $query->whereTime($dateColumn, '<', '12:00:00');
+                } elseif ($moment === 'Afternoon') {
+                    $query->whereTime($dateColumn, '>=', '12:00:00');
+                }
             })
             ->get();
 
