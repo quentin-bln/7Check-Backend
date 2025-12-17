@@ -26,5 +26,8 @@ Route::prefix('v1')->group(function () {
         Route::get('booking/day', [DriverBookingVehiclesController::class, 'countDailyBooking']);
         Route::get('booking/withdraw', [DriverBookingVehiclesController::class, 'listDailyVehicleToWithdraw']);
         Route::get('/control/vehicle/{id}', [ControlController::class, 'getControlsByVehicle']);
+        Route::get('booking/return', [DriverBookingVehiclesController::class, 'listDailyVehicleToReturn']);
+        Route::post('/vehicle/ready', [VehicleController::class, 'readyVehicleStatus']);
+
     });
 });
