@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Booking extends Model
@@ -52,9 +53,14 @@ class Booking extends Model
         return $this->belongsTo(Agency::class, 'endingAgency_id');
     }
 
+    public function controls(): HasMany
+    {
+        return $this->hasMany(Control::class);
+    }
+
 
     public function driver_booking_vehicles(): HasOne
     {
-        return $this->hasOne(DriverBookingVehicles::class, 'booking_id');
+        return $this->hasOne(DriverBookingVehicles::class);
     }
 }

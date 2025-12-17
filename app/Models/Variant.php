@@ -13,6 +13,7 @@ class Variant extends Model
 
     protected $fillable = [
         'type',
+        'transmission',
     ];
 
     protected $hidden = [

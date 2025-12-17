@@ -24,7 +24,7 @@ class ControlFactory extends Factory
             'observation' => fake()->text(),
             'sign_user' => fake()->name(),
             'sign_driver' => fake()->name(),
-            'booking_id' => Booking::query()->inRandomOrder()->first()->id,
+            'booking_id' => Booking::factory(),
             'user_id' => User::query()->inRandomOrder()->first()->id,
         ];
     }

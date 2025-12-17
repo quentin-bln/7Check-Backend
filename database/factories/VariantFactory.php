@@ -16,8 +16,12 @@ class VariantFactory extends Factory
      */
     public function definition(): array
     {
+        $faker = \Faker\Factory::create();
+        $faker->addProvider(new \Faker\Provider\FakeCar($faker));
+
         return [
-            'type' => fake()->randomElement(),
+            'type' => $faker->vehicleType,
+            'transmission' => $faker->vehicleGearBoxType,
         ];
     }
 }

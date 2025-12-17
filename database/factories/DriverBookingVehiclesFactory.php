@@ -23,7 +23,7 @@ class DriverBookingVehiclesFactory extends Factory
     {
         return [
             'driver_id' => Driver::query()->inRandomOrder()->first()->id,
-            'booking_id' => Booking::query()->inRandomOrder()->first()->id,
+            'booking_id' => Booking::factory(),
             'vehicle_id' => Vehicle::query()->inRandomOrder()->first()->id,
         ];
     }

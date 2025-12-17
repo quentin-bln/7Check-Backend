@@ -13,6 +13,6 @@ class ControlSeeder extends Seeder
      */
     public function run(): void
     {
-        Control::factory(300)->create();
+        //
     }
 }

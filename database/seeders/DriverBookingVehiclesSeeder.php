@@ -16,11 +16,13 @@ class DriverBookingVehiclesSeeder extends Seeder
      */
     public function run(): void
     {
-        for ($i = 1; $i <= 1000; $i++) {
-            DriverBookingVehicles::create([
-                'driver_id' => Driver::query()->inRandomOrder()->first()->id,
-                'booking_id' => $i,
-                'vehicle_id' => Vehicle::query()->inRandomOrder()->first()->id,
+        $bookingsDisponibles = Booking::doesntHave('driver_booking_vehicles')
+            ->get();
+
+
+        foreach ($bookingsDisponibles as $booking) {
+            DriverBookingVehicles::factory()->create([
+                'booking_id' => $booking->id,
             ]);
         }
 

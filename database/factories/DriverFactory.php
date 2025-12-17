@@ -19,7 +19,7 @@ class DriverFactory extends Factory
         return [
             'lastname' => fake()->lastName(),
             'firstname' => fake()->firstName(),
-            'license_number' => fake()->unique()->uuid(),
+            'license_number' => fake()->unique()->bothify('############'),
             'company' => fake()->company(),
         ];
     }

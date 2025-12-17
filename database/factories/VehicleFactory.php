@@ -19,10 +19,13 @@ class VehicleFactory extends Factory
      */
     public function definition(): array
     {
+        $faker = \Faker\Factory::create();
+        $faker->addProvider(new \Faker\Provider\FakeCar($faker));
+
         return [
-            'brand' => fake()->word(),
+            'brand' => $faker->vehicle,
             'variant_id' => Variant::query()->inRandomOrder()->first()->id,
-            'license_plate' => fake()->word(),
+            'license_plate' => fake()->unique()->bothify('??-###-??'),
             'kilometer' => fake()->numberBetween(1, 1000),
             'passenger_seat' => fake()->numberBetween(1, 5),
             'saleDate' => fake()->date(),

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Booking;
+use App\Models\Control;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -13,11 +14,11 @@ class BookingSeeder extends Seeder
      */
     public function run(): void
     {
-        Booking::factory()->count(500)->create([
-            'beginDate' => now(),
-        ]);
-        Booking::factory()->count(500)->create([
-            'endingDate' => now(),
-        ]);
+        Booking::factory()
+            ->count(5000)
+            ->has(
+                Control::factory()->count(2)
+            )
+            ->create();
     }
 }

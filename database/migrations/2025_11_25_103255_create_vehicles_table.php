@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('brand');
             $table->foreignId('variant_id')->constrained('variants');
-            $table->string('license_plate');
+            $table->string('license_plate')->unique();
             $table->string('kilometer');
             $table->integer('passenger_seat')->default(0);
             $table->string('saleDate')->nullable();
