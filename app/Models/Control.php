@@ -39,6 +39,11 @@ class Control extends Model
         return $this->hasMany(ControlDamagePart::class);
     }
 
+    public function booking()
+    {
+        return $this->belongsTo(Booking::class, 'booking_id');
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

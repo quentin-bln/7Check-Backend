@@ -17,6 +17,17 @@ class ControlController extends Controller
         return response()->json($controls);
     }
 
+    public function getControlsByVehicle($vehicleId)
+    {
+        $controls = Control::whereHas('booking.driver_booking_vehicles', function ($query) use ($vehicleId) {
+            $query->where('vehicle_id', $vehicleId);
+        })
+            ->orderBy('dateTime', 'desc')
+            ->get();
+
+        return response()->json($controls);
+    }
+
     /**
      * Show the form for creating a new resource.
      */

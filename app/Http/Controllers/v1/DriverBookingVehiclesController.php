@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\v1;
 
+use App\Models\Control;
 use App\Models\DriverBookingVehicles;
 use App\Models\Booking;
 use Carbon\Carbon;
@@ -11,28 +12,41 @@ class DriverBookingVehiclesController extends Controller
 {
     public function getByWeek_isDone(Request $request)
     {
-        // Filter
-        $isDone = $request->input('isDone') ?? 0;
+        $isDone = $request->input('isDone');
+        $selectedMode = $request->input('selectedMode');
+        $moment = $request->input('moment');
+
         $year = $request->input('year') ?? Carbon::now()->year;
         $week = $request->input('week') ?? Carbon::now()->week;
-        $moment = $request->input('moment') ?? 'All day';
 
-        $startDateWeek = Carbon::now()->setISODate($year, $week)->startOfWeek();
-        $endDateWeek = Carbon::now()->setISODate($year, $week)->endOfWeek();
+        $dateInput = $request->input('date');
+
+        if ($selectedMode == 0 && !empty($dateInput)) {
+            try {
+                $startDate = Carbon::parse($dateInput)->startOfDay();
+                $endDate = Carbon::parse($dateInput)->endOfDay();
+            } catch (\Exception $e) {
+                $startDate = Carbon::now()->startOfDay();
+                $endDate = Carbon::now()->endOfDay();
+            }
+        } else {
+            $startDate = Carbon::now()->setISODate($year, $week)->startOfWeek();
+            $endDate = Carbon::now()->setISODate($year, $week)->endOfWeek();
+        }
 
         $dateColumn = ($isDone == 1) ? 'endingDate' : 'beginDate';
 
-        $driverReservationVehicles = DriverBookingVehicles::with([
+        $driverBookingVehicles = DriverBookingVehicles::with([
             'driver',
-            'reservation.beginAgency',
-            'reservation.endingAgency',
+            'booking.beginAgency',
+            'booking.endingAgency',
             'vehicle.status'
         ])
-            ->whereHas('reservation', function ($query) use ($isDone, $startDateWeek, $endDateWeek, $moment, $dateColumn) {
+            ->whereHas('booking', function ($query) use ($isDone, $startDate, $endDate, $moment, $dateColumn) {
 
                 $query->where('isDone', $isDone);
 
-                $query->whereBetween($dateColumn, [$startDateWeek, $endDateWeek]);
+                $query->whereBetween($dateColumn, [$startDate, $endDate]);
 
                 if ($moment === 'Morning') {
                     $query->whereTime($dateColumn, '<', '12:00:00');
@@ -42,7 +56,7 @@ class DriverBookingVehiclesController extends Controller
             })
             ->get();
 
-        return response()->json($driverReservationVehicles);
+        return response()->json($driverBookingVehicles);
     }
 
 

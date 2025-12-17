@@ -25,5 +25,6 @@ Route::prefix('v1')->group(function () {
         Route::get('booking/filter', [DriverBookingVehiclesController::class, 'getByWeek_isDone']);
         Route::get('booking/day', [DriverBookingVehiclesController::class, 'countDailyBooking']);
         Route::get('booking/withdraw', [DriverBookingVehiclesController::class, 'listDailyVehicleToWithdraw']);
+        Route::get('/control/vehicle/{id}', [ControlController::class, 'getControlsByVehicle']);
     });
 });

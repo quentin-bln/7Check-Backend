@@ -55,6 +55,6 @@ class Booking extends Model
 
     public function driver_booking_vehicles(): HasOne
     {
-        return $this->hasOne(DriverBookingVehicles::class);
+        return $this->hasOne(DriverBookingVehicles::class, 'booking_id');
     }
 }
