@@ -19,7 +19,7 @@ class BookingFactory extends Factory
      */
     public function definition(): array
     {
-        $beginDate = fake()->dateTimeBetween('-2 years', '+1 year');
+        $beginDate = fake()->dateTimeBetween('-1 month', '+1 month');
         $endingDate = clone $beginDate;
 
         $hoursToAdd = fake()->boolean() ? 12 : 24;

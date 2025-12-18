@@ -13,6 +13,6 @@ class AgencySeeder extends Seeder
      */
     public function run(): void
     {
-        Agency::factory(10)->create();
+        Agency::factory(5)->create();
     }
 }

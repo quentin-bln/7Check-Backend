@@ -14,7 +14,7 @@ class VehicleSeeder extends Seeder
     public function run(): void
     {
         Vehicle::factory()
-            ->count(300)
+            ->count(50)
             ->create([
                 'saleDate' => null,
             ]);

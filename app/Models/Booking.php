@@ -63,9 +63,4 @@ class Booking extends Model
     {
         return $this->hasOne(DriverBookingVehicles::class);
     }
-
-    public function controls()
-    {
-        return $this->hasMany(Control::class);
-    }
 }
