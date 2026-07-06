@@ -63,3 +63,4 @@ class AuthController extends BaseController
     }
 
 }
+
