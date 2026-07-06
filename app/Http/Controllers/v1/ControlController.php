@@ -5,6 +5,8 @@ namespace App\Http\Controllers\v1;
 use App\Http\Requests\StoreControlRequest;
 use App\Http\Requests\UpdateControlRequest;
 use App\Models\Control;
+use App\Models\ControlDamagePart;
+use Illuminate\Http\Request;
 
 class ControlController extends Controller
 {
@@ -39,9 +41,40 @@ class ControlController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreControlRequest $request)
+    public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'booking_id'   => 'required|integer|exists:bookings,id',
+            'kilometer'    => 'required|string',
+            'observation'  => 'nullable|string',
+            'sign_user'    => 'required|string',   // base64
+            'sign_driver'  => 'required|string',   // base64
+            'damages'      => 'nullable|array',
+            'damages.*.part_id'   => 'required|integer|exists:parts,id',
+            'damages.*.damage_id' => 'required|integer|exists:damages,id',
+        ]);
+
+        $control = Control::create([
+            'dateTime'    => now(),
+            'kilometer'   => $validated['kilometer'],
+            'observation' => $validated['observation'] ?? '',
+            'sign_user'   => $validated['sign_user'],
+            'sign_driver' => $validated['sign_driver'],
+            'booking_id'  => $validated['booking_id'],
+            'user_id'     => $request->user()->id,
+        ]);
+
+        if (!empty($validated['damages'])) {
+            foreach ($validated['damages'] as $dmg) {
+                ControlDamagePart::create([
+                    'control_id' => $control->id,
+                    'part_id'    => $dmg['part_id'],
+                    'damage_id'  => $dmg['damage_id'],
+                ]);
+            }
+        }
+
+        return response()->json($control->load('control_damage_parts'), 201);
     }
 
     /**

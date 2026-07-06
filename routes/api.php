@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\v1\ControlController;
+use App\Http\Controllers\v1\DamageController;
 use App\Http\Controllers\v1\DriverBookingVehiclesController;
+use App\Http\Controllers\v1\PartController;
 use App\Http\Controllers\v1\VehicleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +30,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/control/vehicle/{id}', [ControlController::class, 'getControlsByVehicle']);
         Route::get('booking/return', [DriverBookingVehiclesController::class, 'listDailyVehicleToReturn']);
         Route::post('/vehicle/ready', [VehicleController::class, 'readyVehicleStatus']);
+        Route::post('/control', [ControlController::class, 'store']);
+        Route::get('/parts',    [PartController::class, 'index']);
+        Route::get('/damages',  [DamageController::class, 'index']);
 
     });
 });

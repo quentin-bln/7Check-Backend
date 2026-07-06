@@ -11,9 +11,8 @@ class PartController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        //
+    public function index() {
+        return response()->json(Part::all());
     }
 
     /**
